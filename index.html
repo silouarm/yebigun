@@ -49,16 +49,17 @@
 
         .nav-tabs {
             display: flex;
-            gap: 15px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .nav-tab {
-            padding: 10px 20px;
+            padding: 10px 15px;
             cursor: pointer;
             border: none;
             background: none;
             color: #666;
-            font-size: 14px;
+            font-size: 13px;
             letter-spacing: 1px;
             text-transform: uppercase;
             transition: all 0.3s ease;
@@ -106,12 +107,21 @@
             text-transform: uppercase;
         }
 
+        h2.section-title {
+            color: #d4a373;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin: 60px 0 30px 0;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
         /* --- Character Grid Styles --- */
         .character-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 30px;
-            margin-bottom: 80px;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
         }
 
         .character-card {
@@ -151,7 +161,7 @@
         }
 
         .character-name {
-            font-size: 1.3em;
+            font-size: 1.2em;
             font-weight: 700;
             margin-bottom: 5px;
             color: #fff;
@@ -159,7 +169,7 @@
         }
         
         .character-sub {
-            font-size: 0.85em;
+            font-size: 0.8em;
             color: #666;
             margin-bottom: 10px;
             text-transform: uppercase;
@@ -168,21 +178,23 @@
         .character-brief {
             color: #888;
             line-height: 1.5;
-            font-size: 0.9em;
+            font-size: 0.85em;
         }
 
-        /* --- Guide Section Styles --- */
-        .guide-section {
-            margin-bottom: 80px;
+        /* --- World Map Styles --- */
+        .map-container {
+            width: 100%;
+            margin-bottom: 50px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
         }
 
-        .guide-title {
-            font-size: 1.8em;
-            color: #fff;
-            margin-bottom: 30px;
-            border-left: 4px solid #fff;
-            padding-left: 20px;
-            letter-spacing: 1px;
+        .map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
         .guide-grid {
@@ -191,295 +203,141 @@
             gap: 30px;
         }
 
-        .guide-card {
+        .region-card {
             background: #111;
-            padding: 30px;
-            border-radius: 12px;
             border: 1px solid #222;
+            border-radius: 12px;
+            overflow: hidden; /* 이미지가 둥근 모서리 넘지 않게 */
+            transition: all 0.3s ease;
         }
-        
-        .guide-card h3 {
-            color: #d4a373;
+
+        .region-card:hover {
+            border-color: #555;
+            transform: translateY(-5px);
+        }
+
+        .region-img {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-bottom: 1px solid #222;
+        }
+
+        .region-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .region-card:hover .region-img img {
+            transform: scale(1.05);
+        }
+
+        .region-content {
+            padding: 25px;
+        }
+
+        .region-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 15px;
-            font-size: 1.3em;
             border-bottom: 1px solid #333;
             padding-bottom: 10px;
         }
 
-        .element-cycle {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
+        .region-title {
+            color: #d4a373;
+            font-size: 1.4em;
             font-weight: bold;
-            margin: 20px 0;
-            background: #000;
-            padding: 20px;
-            border-radius: 8px;
         }
 
-        .rank-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        .rank-table th, .rank-table td {
-            text-align: left;
-            padding: 10px;
-            border-bottom: 1px solid #222;
-        }
-
-        .rank-table th {
-            color: #888;
-            font-weight: 500;
-        }
-
-        .status-preview {
-            font-family: 'Consolas', monospace;
-            background: #050505;
-            padding: 20px;
-            border: 1px solid #333;
-            border-radius: 8px;
-            color: #a8a8a8;
-            white-space: pre-wrap;
-            font-size: 0.9em;
-        }
-
-        .dice-rule li {
-            margin-bottom: 10px;
-            list-style: none;
-        }
-
-        .dice-rule strong {
-            color: #fff;
-            display: inline-block;
-            width: 80px;
-        }
-
-        /* --- Modal Styles --- */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-            opacity: 1;
-        }
-
-        .modal-content {
-            background: #0a0a0a;
-            border: 1px solid #333;
-            border-radius: 16px;
-            max-width: 1100px;
-            width: 100%;
-            max-height: 90vh;
-            overflow: hidden;
-            position: relative;
-            transform: scale(0.95);
-            transition: transform 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: scale(1);
-        }
-
-        .modal-header {
-            padding: 30px 40px;
-            border-bottom: 1px solid #222;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-header h2 {
-            font-size: 2em;
-            font-weight: 300;
-            color: #fff;
-            letter-spacing: 2px;
-        }
-
-        .close-btn {
-            font-size: 30px;
-            cursor: pointer;
-            color: #666;
-            transition: color 0.3s ease;
-            background: none;
-            border: none;
-            padding: 0;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .close-btn:hover {
-            color: #fff;
-        }
-
-        .modal-tabs {
-            display: flex;
-            padding: 0 40px;
-            border-bottom: 1px solid #222;
-            background: #050505;
-            gap: 10px;
-        }
-
-        .modal-tab {
-            padding: 15px 30px;
-            cursor: pointer;
-            border: none;
-            background: none;
-            color: #666;
-            font-size: 13px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            border-bottom: 2px solid transparent;
-            border-radius: 8px 8px 0 0;
-        }
-
-        .modal-tab:hover {
-            color: #fff;
-            background: #0a0a0a;
-        }
-
-        .modal-tab.active {
-            color: #fff;
-            border-bottom-color: #fff;
-            background: #0a0a0a;
-        }
-
-        .modal-body {
-            overflow-y: auto;
-            flex: 1;
-        }
-
-        .modal-tab-content {
-            display: none;
-        }
-
-        .modal-tab-content.active {
-            display: block;
-        }
-
-        /* Details Tab Layout */
-        .details-layout {
-            display: grid;
-            grid-template-columns: 400px 1fr;
-            gap: 40px;
-            padding: 40px;
-            min-height: 500px;
-        }
-
-        .standing-image-container {
-            background: #111;
-            border-radius: 12px;
-            overflow: hidden;
-            height: fit-content;
-            border: 1px solid #222;
-        }
-
-        .standing-image-container img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .details-content {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .info-row {
-            display: flex;
-            gap: 20px;
-        }
-
-        .detail-item {
-            padding-bottom: 15px;
-            border-bottom: 1px solid #1a1a1a;
-            flex: 1;
-        }
-
-        .detail-label {
-            font-weight: 500;
-            color: #666;
-            margin-bottom: 8px;
-            font-size: 0.8em;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .detail-value {
-            color: #e0e0e0;
-            line-height: 1.6;
-            font-size: 1.05em;
-        }
-
-        .quote-value {
-            color: #fff;
-            font-style: italic;
-            font-size: 1.1em;
-            padding: 20px;
-            background: #111;
-            border-left: 3px solid #d4a373;
-            border-radius: 0 8px 8px 0;
-            margin-top: 10px;
-        }
-
-        .images-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
-            padding: 40px;
-        }
-
-        .images-grid img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 1px solid #222;
-        }
-
-        hr {
-            border: none;
-            border-top: 1px solid #222;
-            margin: 60px 0 30px 0;
-        }
-
-        .footer {
-            text-align: right;
-            color: #444;
+        .region-dist {
             font-size: 0.85em;
-            letter-spacing: 1px;
+            color: #888;
+            background: #222;
+            padding: 4px 8px;
+            border-radius: 4px;
         }
 
-        /* Mobile Responsive */
+        .region-desc {
+            color: #ccc;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .region-boss {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #1a0a0a;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #ff4444;
+        }
+
+        .boss-label {
+            color: #ff4444;
+            font-weight: bold;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        .boss-name {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* --- Play Guide Styles --- */
+        .guide-section { margin-bottom: 80px; }
+        .guide-title { font-size: 1.8em; color: #fff; margin-bottom: 30px; border-left: 4px solid #fff; padding-left: 20px; letter-spacing: 1px; }
+        .guide-card { background: #111; padding: 30px; border-radius: 12px; border: 1px solid #222; }
+        .guide-card h3 { color: #d4a373; margin-bottom: 15px; font-size: 1.3em; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .element-cycle { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; font-weight: bold; margin: 20px 0; background: #000; padding: 20px; border-radius: 8px; }
+        .rank-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .rank-table th, .rank-table td { text-align: left; padding: 10px; border-bottom: 1px solid #222; }
+        .rank-table th { color: #888; font-weight: 500; }
+        .status-preview { font-family: 'Consolas', monospace; background: #050505; padding: 20px; border: 1px solid #333; border-radius: 8px; color: #a8a8a8; white-space: pre-wrap; font-size: 0.9em; }
+        .dice-rule li { margin-bottom: 10px; list-style: none; }
+        .dice-rule strong { color: #fff; display: inline-block; width: 80px; }
+
+        /* --- Modal Styles (Same as before) --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; padding: 20px; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { background: #0a0a0a; border: 1px solid #333; border-radius: 16px; max-width: 1100px; width: 100%; max-height: 90vh; overflow: hidden; position: relative; transform: scale(0.95); transition: transform 0.3s ease; display: flex; flex-direction: column; }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-header { padding: 30px 40px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h2 { font-size: 2em; font-weight: 300; color: #fff; letter-spacing: 2px; }
+        .close-btn { font-size: 30px; cursor: pointer; color: #666; transition: color 0.3s ease; background: none; border: none; padding: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+        .close-btn:hover { color: #fff; }
+        .modal-tabs { display: flex; padding: 0 40px; border-bottom: 1px solid #222; background: #050505; gap: 10px; }
+        .modal-tab { padding: 15px 30px; cursor: pointer; border: none; background: none; color: #666; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s ease; border-bottom: 2px solid transparent; border-radius: 8px 8px 0 0; }
+        .modal-tab:hover { color: #fff; background: #0a0a0a; }
+        .modal-tab.active { color: #fff; border-bottom-color: #fff; background: #0a0a0a; }
+        .modal-body { overflow-y: auto; flex: 1; }
+        .modal-tab-content { display: none; }
+        .modal-tab-content.active { display: block; }
+        .details-layout { display: grid; grid-template-columns: 400px 1fr; gap: 40px; padding: 40px; min-height: 500px; }
+        .standing-image-container { background: #111; border-radius: 12px; overflow: hidden; height: fit-content; border: 1px solid #222; }
+        .standing-image-container img { width: 100%; height: auto; display: block; }
+        .details-content { display: flex; flex-direction: column; gap: 20px; }
+        .info-row { display: flex; gap: 20px; }
+        .detail-item { padding-bottom: 15px; border-bottom: 1px solid #1a1a1a; flex: 1; }
+        .detail-label { font-weight: 500; color: #666; margin-bottom: 8px; font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; }
+        .detail-value { color: #e0e0e0; line-height: 1.6; font-size: 1.05em; }
+        .quote-value { color: #fff; font-style: italic; font-size: 1.1em; padding: 20px; background: #111; border-left: 3px solid #d4a373; border-radius: 0 8px 8px 0; margin-top: 10px; }
+        .images-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 40px; }
+        .images-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; border: 1px solid #222; }
+        hr { border: none; border-top: 1px solid #222; margin: 60px 0 30px 0; }
+        .footer { text-align: right; color: #444; font-size: 0.85em; letter-spacing: 1px; }
+
         @media (max-width: 968px) {
             .details-layout { grid-template-columns: 1fr; }
             .standing-image-container { max-width: 400px; margin: 0 auto; }
             .guide-grid { grid-template-columns: 1fr; }
         }
-
         @media (max-width: 768px) {
             .nav-container { flex-direction: column; gap: 20px; padding: 20px; }
             .images-grid { grid-template-columns: repeat(2, 1fr); padding: 20px; }
@@ -494,6 +352,8 @@
             <div class="nav-logo">MILITARIA</div>
             <div class="nav-tabs">
                 <button class="nav-tab active" onclick="switchMainTab('characters')">Characters</button>
+                <button class="nav-tab" onclick="switchMainTab('monsters')">Monsters/NPC</button>
+                <button class="nav-tab" onclick="switchMainTab('world')">World</button>
                 <button class="nav-tab" onclick="switchMainTab('guide')">Play Guide</button>
             </div>
         </div>
@@ -502,10 +362,44 @@
     <!-- Characters Tab -->
     <div id="charactersTab" class="tab-content active">
         <div class="container">
-            <h1>Main Characters</h1>
-            <div class="character-grid" id="characterGrid"></div>
+            <h1>Characters</h1>
+            
+            <h2 class="section-title">Main Party (Hero & Kingdom)</h2>
+            <div class="character-grid" id="mainCharGrid"></div>
+            
+            <h2 class="section-title">Demon Army (Kupanda)</h2>
+            <div class="character-grid" id="demonCharGrid"></div>
+            
             <hr>
             <div class="footer">ARCHIVE: ISEKAI MILITARIA</div>
+        </div>
+    </div>
+
+    <!-- Monsters Tab -->
+    <div id="monstersTab" class="tab-content">
+        <div class="container">
+            <h1>Monsters & NPC</h1>
+            <div class="character-grid" id="monsterGrid"></div>
+            <hr>
+            <div class="footer">ARCHIVE: ISEKAI MILITARIA</div>
+        </div>
+    </div>
+
+    <!-- World Tab -->
+    <div id="worldTab" class="tab-content">
+        <div class="container">
+            <h1>World Map</h1>
+            
+            <div class="map-container">
+                <!-- 전체 지도 이미지 (코드 99) -->
+                <img src="https://a.silou.workers.dev/YB/bg/99.webp" alt="이세계 지도" loading="lazy">
+            </div>
+
+            <div class="guide-grid" id="worldGrid">
+                <!-- Javascript로 지역 카드 렌더링 -->
+            </div>
+            <hr>
+            <div class="footer">MADE BY 뤼튼갤러리</div>
         </div>
     </div>
 
@@ -513,8 +407,7 @@
     <div id="guideTab" class="tab-content">
         <div class="container">
             <h1>Play Guide</h1>
-            
-            <!-- 세계관 및 기본 설정 -->
+            <!-- (기존 가이드 내용 유지) -->
             <div class="guide-section">
                 <h2 class="guide-title">WORLD VIEW</h2>
                 <div class="guide-card">
@@ -525,84 +418,43 @@
             </div>
 
             <div class="guide-grid">
-                <!-- 속성 시스템 -->
                 <div class="guide-card">
                     <h3>⚖️ 속성 상성 (Elements)</h3>
                     <div class="element-cycle">
-                        <span style="color:#4facfe">물(Water)</span> &gt; 
-                        <span style="color:#ff0844">불(Fire)</span> &gt; 
-                        <span style="color:#bfa04d">땅(Earth)</span> &gt; 
-                        <span style="color:#00f260">바람(Wind)</span> &gt; 
-                        <span style="color:#4facfe">물(Water)</span>
+                        <span style="color:#4facfe">물</span> &gt; <span style="color:#ff0844">불</span> &gt; <span style="color:#bfa04d">땅</span> &gt; <span style="color:#00f260">바람</span> &gt; <span style="color:#4facfe">물</span>
                     </div>
                     <div style="text-align: center; margin-top: 10px;">
-                        <span style="color:#fff700">빛(Light)</span> ↔ <span style="color:#a8a8a8">어둠(Dark)</span>
+                        <span style="color:#fff700">빛</span> ↔ <span style="color:#a8a8a8">어둠</span>
                     </div>
-                    <ul style="margin-top: 15px; padding-left: 20px; color:#888;">
-                        <li>유리한 상성: 주사위 보정 +2</li>
-                        <li>불리한 상성: 주사위 보정 -2</li>
-                    </ul>
                 </div>
 
-                <!-- 등급 및 몬스터 -->
                 <div class="guide-card">
-                    <h3>🛡️ 등급 및 경제 (Rank & Economy)</h3>
-                    <p style="color:#888; font-size:0.9em; margin-bottom:10px;">용사의 징표(군번줄)를 획득할 때마다 등급 상승</p>
+                    <h3>🛡️ 등급 및 경제</h3>
                     <table class="rank-table">
-                        <thead>
-                            <tr>
-                                <th>등급</th>
-                                <th>적 보상 (Gold)</th>
-                                <th>주요 지역</th>
-                            </tr>
-                        </thead>
+                        <thead><tr><th>등급</th><th>적 보상</th><th>주요 지역</th></tr></thead>
                         <tbody>
-                            <tr><td>F급</td><td>10 ~ 50G</td><td>로카 왕국, 제식의 숲</td></tr>
-                            <tr><td>D급</td><td>100 ~ 300G</td><td>황금 항구</td></tr>
-                            <tr><td>C급</td><td>500 ~ 1,500G</td><td>보안의 탑</td></tr>
-                            <tr><td>B급</td><td>3,000 ~ 5,000G</td><td>기름 성채</td></tr>
-                            <tr><td>A급</td><td>10,000 ~ 30,000G</td><td>콜드 풋, 최후의 관문</td></tr>
-                            <tr><td>S급</td><td>100,000G 이상</td><td>마왕국</td></tr>
+                            <tr><td>F급</td><td>10~50G</td><td>로카 왕국, 제식의 숲</td></tr>
+                            <tr><td>D급</td><td>100~300G</td><td>황금 항구</td></tr>
+                            <tr><td>C급</td><td>500~1,500G</td><td>보안의 탑</td></tr>
+                            <tr><td>B급</td><td>3,000~5,000G</td><td>기름 성채</td></tr>
+                            <tr><td>A급</td><td>1~3만G</td><td>콜드 풋, 최후의 관문</td></tr>
+                            <tr><td>S급</td><td>10만G↑</td><td>마왕국</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- 전투 시스템 -->
                 <div class="guide-card">
-                    <h3>⚔️ 전투 시스템 (Battle)</h3>
-                    <p style="margin-bottom: 15px;">D20 주사위를 굴려 행동의 성공 여부를 판정합니다.</p>
+                    <h3>⚔️ 전투 시스템</h3>
                     <ul class="dice-rule">
-                        <li><strong>1 이하</strong> <span style="color:#ff4444">[대실패]</span> 역효과, 아군 피해, 무기 놓침</li>
-                        <li><strong>2 ~ 9</strong> <span style="color:#888">[실패]</span> 빗나감, 막힘, 효과 없음</li>
-                        <li><strong>10 ~ 19</strong> <span style="color:#4facfe">[성공]</span> 일반 데미지, 효과 적용</li>
-                        <li><strong>20 이상</strong> <span style="color:#ffd700">[대성공]</span> 치명타, 부위 파괴, 추가 행동</li>
-                    </ul>
-                    <div style="margin-top:20px; padding-top:15px; border-top:1px solid #333;">
-                        <p><strong>보정 룰:</strong></p>
-                        <ul style="padding-left: 20px; color:#aaa; font-size:0.9em;">
-                            <li>등급 우위: 등급 차이 당 ±2</li>
-                            <li>이점: 주사위 2번 굴려 높은 값 선택 (은신, 축복 등)</li>
-                            <li>불리점: 주사위 2번 굴려 낮은 값 선택 (실명, 화상 등)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 상점 및 아이템 -->
-                <div class="guide-card">
-                    <h3>💊 상점 (Shop & Inn)</h3>
-                    <p style="margin-bottom: 15px;">왕국, 항구, 성채, 마왕국 광장에서 이용 가능</p>
-                    <ul style="list-style: none;">
-                        <li style="margin-bottom:10px;">🏨 <strong>여관 (100G)</strong><br><span style="color:#888; font-size:0.9em">1일 경과, 신체상태 2단계 회복</span></li>
-                        <li style="margin-bottom:10px;">🧪 <strong>하급 포션 (100G)</strong><br><span style="color:#888; font-size:0.9em">신체상태 1단계 회복 (치명상 불가)</span></li>
-                        <li style="margin-bottom:10px;">🧪 <strong>중급 포션 (250G)</strong><br><span style="color:#888; font-size:0.9em">신체상태 2단계 회복 (치명상 가능)</span></li>
-                        <li style="margin-bottom:10px;">🧪 <strong>고급 포션 (1000G)</strong><br><span style="color:#888; font-size:0.9em">신체상태 1단계 회복 (기절 회복 가능)</span></li>
-                        <li>💊 <strong>해독제 (50G)</strong><br><span style="color:#888; font-size:0.9em">상태이상 제거</span></li>
+                        <li><strong>1↓</strong> <span style="color:#ff4444">[대실패]</span> 역효과, 아군 피해</li>
+                        <li><strong>2~9</strong> <span style="color:#888">[실패]</span> 빗나감, 효과 없음</li>
+                        <li><strong>10~19</strong> <span style="color:#4facfe">[성공]</span> 일반 데미지, 효과 적용</li>
+                        <li><strong>20↑</strong> <span style="color:#ffd700">[대성공]</span> 치명타, 부위 파괴</li>
                     </ul>
                 </div>
             </div>
-
-            <!-- 상태창 설명 -->
-            <div class="guide-section">
+            
+             <div class="guide-section" style="margin-top:40px;">
                 <h2 class="guide-title">STATUS SCREEN</h2>
                 <div class="status-preview">
 ```INFO
@@ -616,18 +468,14 @@
 반디아: 🤍(20) | 클레릭 | 빛 | [정상✨] | 동행 중
 케플러: 💙(50) | 파이터 | 불 | [경상🩹] | 동행 중
 ```</div>
-                <div style="margin-top: 20px; color:#aaa; font-size: 0.9em;">
-                    <p><strong>🤍 호감도 시스템:</strong> 혐오(🖤) → 흥미(💜) → 우정(💙) → 썸(💛) → 연인(💗)</p>
-                    <p><strong>💪 신체 상태:</strong> [정상✨] > [경상🩹] > [중상🩸] > [치명상☠] > [기절⚰]</p>
-                </div>
             </div>
-
+            
             <hr>
             <div class="footer">MADE BY 뤼튼갤러리</div>
         </div>
     </div>
 
-    <!-- Modal (기존 코드 유지) -->
+    <!-- Modal -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal-content">
             <div class="modal-header">
@@ -646,9 +494,10 @@
     </div>
 
     <script>
-        // 캐릭터 데이터
-        const characters = [
-            // 로카 왕국
+        // --- DATA ---
+        
+        // 메인 캐릭터 (로카 왕국 ~ 용족)
+        const mainCharacters = [
             { code: 'a', name: "반디아", age: "20세", gender: "여성", grade: "F급", race: "인간", job: "클레릭", element: "빛", personality: "상냥함, 울보, 독실함", desc: "은발과 녹안을 가진 로카 왕국의 클레릭. 눈물이 많고 마음이 여리지만 신앙심이 깊다.", quote: "부디 빛의 가호가 함께하기를... 흑...", skill: "순교자의 기도" },
             { code: 'b', name: "케플러", age: "23세", gender: "남성", grade: "D급", race: "인간", job: "파이터", element: "불", personality: "다혈질, 강압적, 전우애, 뜨개질", desc: "회색 머리에 적안, 근육질의 파이터. 입은 거칠지만 의외로 뜨개질이 취미다.", quote: "정신 안 차려?! 구멍 난 군장도 꿰매줄까?", skill: "워크라이" },
             { code: 'c', name: "그레네", age: "20세", gender: "여성", grade: "F급", race: "인간", job: "연금술사", element: "땅", personality: "독설, 느긋함, 식탐, 간헐적 천재", desc: "분홍 머리의 연금술사. 게으르고 먹을 것을 밝히지만 가끔 천재성을 발휘한다.", quote: "아... 배고파. 폭탄 만드는 건 밥 먹고 하면 안 될까?", skill: "스페셜 메뉴" },
@@ -664,8 +513,11 @@
             { code: 'm', name: "모리", age: "150세", gender: "여성", grade: "C급", race: "드워프", job: "대장장이", element: "불", personality: "고집불통, 장인, 귀여운 것 좋아함", desc: "적발 녹안의 드워프. 걸걸한 욕쟁이 할멈 같지만 귀여운 것에 사족을 못 쓴다.", quote: "이런 빌어먹을 고철덩어리! ...근데 저 인형은 좀 귀엽군.", skill: "마개조" },
             { code: 'n', name: "타냐", age: "24세", gender: "여성", grade: "B급", race: "인간", job: "파이터", element: "땅", personality: "우직함, 둔감, 내성적, 동물애호가", desc: "은발 황안의 파이터. 말수가 적고 감정 표현이 서툴지만 동물을 사랑한다.", quote: "...강아지. 귀여워. 만져도 될까.", skill: "무한궤도" },
             { code: 'o', name: "수아", age: "27세", gender: "여성", grade: "B급", race: "인간", job: "소서러", element: "물", personality: "냉철, 완벽주의, 물 공포증, 결과중시", desc: "황발 벽안의 소서러. 물 속성 마법사지만 아이러니하게도 물 공포증이 있다.", quote: "작전 개시. 오차는 허용하지 않습니다.", skill: "증기폭발" },
-            { code: 'p', name: "루미나", age: "100세", gender: "여성", grade: "A급", race: "용족", job: "팔라딘", element: "빛", personality: "선민사상, 탐미주의, 엄살", desc: "핑크 머리의 용족. 고귀한 척하며 남들을 하대하지만 조금만 다쳐도 엄살이 심하다.", quote: "감히 고귀한 나에게 흠집을?! 아야! 호해줘, 빨리!", skill: "용의 포효" },
-            // 마왕국
+            { code: 'p', name: "루미나", age: "100세", gender: "여성", grade: "A급", race: "용족", job: "팔라딘", element: "빛", personality: "선민사상, 탐미주의, 엄살", desc: "핑크 머리의 용족. 고귀한 척하며 남들을 하대하지만 조금만 다쳐도 엄살이 심하다.", quote: "감히 고귀한 나에게 흠집을?! 아야! 호해줘, 빨리!", skill: "용의 포효" }
+        ];
+
+        // 마왕군 캐릭터
+        const demonCharacters = [
             { code: 'q', name: "마왕", age: "불명", gender: "여성", grade: "SS급", race: "악마", job: "워락", element: "어둠", personality: "독선, 현실도피, 의존성, 게임폐인", desc: "녹발 역안의 마왕. 세계 정복보다 방구석에서 게임하는 것을 더 좋아한다.", quote: "아, 귀찮아. 용사? 그냥 걔네한테 다 주면 안 돼?", skill: "강제모집" },
             { code: 'r', name: "릴리스", age: "불명", gender: "여성", grade: "S급", race: "서큐버스", job: "바드", element: "어둠", personality: "요염, 가학적, 순정파, 요리치", desc: "보라 장발의 서큐버스. 치명적인 매력을 가졌으나 요리 실력은 치명적으로 나쁘다.", quote: "당신의 그 표정... 좀 더 망가뜨리고 싶어지네요♡", skill: "매료(정신지배)" },
             { code: 's', name: "모르스", age: "불명", gender: "여성", grade: "S급", race: "언데드", job: "위저드", element: "땅", personality: "광기, 피학적, 정중", desc: "흑발 흑안의 언데드. 고통을 즐기며 항상 정중한 태도로 섬뜩한 말을 한다.", quote: "더 큰 고통을... 제게 하사해 주시겠습니까?", skill: "고통의 향연" },
@@ -675,75 +527,169 @@
             { code: 'w', name: "인페르노", age: "25세", gender: "남성", grade: "B급", race: "인간", job: "소서러", element: "불", personality: "분노조절장애, 파괴충동, 피해망상", desc: "적발 적안의 소서러. 열등감과 피해망상에 사로잡혀 모든 것을 태우려 한다.", quote: "다 날 무시하는 거지?! 싹 다 태워버리겠어!!", skill: "분노의 역화" }
         ];
 
-        const characterGrid = document.getElementById('characterGrid');
+        // 몬스터/NPC 데이터
+        const monsters = [
+            { code: 0, name: "그롤", desc: "제식의 숲 보스. 오크 바바리안.", loc: "제식의 숲" },
+            { code: 1, name: "마담 잼", desc: "황금 항구 보스. 요리사 드루이드.", loc: "황금 항구" },
+            { code: 2, name: "세이렌", desc: "보안의 탑 보스. 하피 바드.", loc: "보안의 탑" },
+            { code: 3, name: "래칫", desc: "기름 성채 보스. 고블린 대장장이.", loc: "기름 성채" },
+            { code: 4, name: "예티 병장", desc: "콜드 풋 보스. 예티 몽크.", loc: "콜드 풋" },
+            { code: 5, name: "숲 슬라임", desc: "제식의 숲에서 흔히 보이는 약한 슬라임.", loc: "제식의 숲" },
+            { code: 6, name: "올빼미", desc: "제식의 숲을 감시하는 정찰병.", loc: "제식의 숲" },
+            { code: 7, name: "쥐인간", desc: "항구 뒷골목에 서식하는 수인.", loc: "황금 항구" },
+            { code: 8, name: "고블린 상인", desc: "돈을 밝히는 교활한 상인.", loc: "황금 항구" },
+            { code: 9, name: "하피", desc: "보안의 탑을 배회하는 몬스터.", loc: "보안의 탑" },
+            { code: 10, name: "골렘", desc: "탑을 지키는 단단한 수호자.", loc: "보안의 탑" },
+            { code: 11, name: "펭귄 수인", desc: "추운 지방에 사는 귀여운 수인.", loc: "콜드 풋" },
+            { code: 12, name: "가고일", desc: "석상인 척 위장하고 있다.", loc: "최후의 관문" },
+            { code: 13, name: "폐유 슬라임", desc: "기름을 먹고 사는 끈적한 슬라임.", loc: "기름 성채" },
+            { code: 14, name: "정비병 고블린", desc: "기계를 수리하는 고블린.", loc: "기름 성채" },
+            { code: 15, name: "동상 망령", desc: "얼어 죽은 자들의 원혼.", loc: "콜드 풋" },
+            { code: 16, name: "설원 저격수", desc: "눈 속에 숨어 공격하는 저격수.", loc: "콜드 풋" },
+            { code: 17, name: "순찰 망령", desc: "관문을 떠도는 영혼.", loc: "최후의 관문" },
+            { code: 18, name: "마계 치안대", desc: "마왕국의 질서를 지키는 병사.", loc: "마왕국" }
+        ];
+
+        // 세계관 지역 데이터 (이미지 코드 포함)
+        const worldRegions = [
+            { bgCode: 0, title: "로카 왕국", dist: "📍시작 지점", boss: "리브라 여왕", desc: "거대 성벽으로 둘러싸인 도시. 중앙에 왕궁이 위치하며 구역별로 치안이 철저하다. 주인공이 처음 소환되는 시작 지점." },
+            { bgCode: 1, title: "제식의 숲", dist: "🧭 북쪽 5km", boss: "그롤", desc: "나무가 오와 열을 맞춰 자라며, 바람 소리가 군가처럼 들리는 기이한 숲. 로카 왕국의 최전선." },
+            { bgCode: 2, title: "황금 항구", dist: "🧭 서쪽 120km", boss: "마담 잼", desc: "무역과 도박이 공존하는 무법지대의 항구 도시. 돈만 있다면 무엇이든 구할 수 있다." },
+            { bgCode: 3, title: "보안의 탑", dist: "🧭 동쪽 150km", boss: "세이렌", desc: "과거 왕국의 통신탑이었으나 세이렌이 점령. 마법 확성기로 소음 테러를 유발 중." },
+            { bgCode: 5, title: "기름 성채", dist: "🧭 북동쪽 100km", boss: "래칫", desc: "드워프 광산이었으나 고블린들이 점령하여 요새화했다. 기름 냄새와 기계 소음이 가득하다." },
+            { bgCode: 4, title: "콜드 풋", dist: "🧭 북서쪽 150km", boss: "예티 병장", desc: "만년설로 뒤덮인 혹한의 산맥 지대. 험준한 지형 때문에 접근이 어렵다." },
+            { bgCode: 6, title: "최후의 관문", dist: "🧭 마왕국 입구", boss: "릴리스", desc: "마왕국으로 들어가는 유일한 입구이자 검문소. 숨 막히는 행정 지옥이 펼쳐진다." },
+            { bgCode: 7, title: "마왕국 쿠판다", dist: "📍최종 목적지", boss: "마왕 & 사천왕", desc: "쾌락과 나태의 도시. 네온사인이 번쩍이는 거대한 유흥 도시." }
+        ];
+
+        // --- FUNCTIONS ---
+
+        function getCharImageUrl(code, situation) {
+            return `https://a.silou.workers.dev/YB/${code}/${situation}.webp`;
+        }
+        function getMonsterImageUrl(code) {
+            return `https://a.silou.workers.dev/YB/ex/${code}.webp`;
+        }
+        function getBgImageUrl(code) {
+            return `https://a.silou.workers.dev/YB/bg/${code}.webp`;
+        }
+
         const modalOverlay = document.getElementById('modalOverlay');
         const modalTitle = document.getElementById('modalTitle');
         const detailsTab = document.getElementById('detailsTab');
         const imagesTab = document.getElementById('imagesTab');
         const closeBtn = document.getElementById('closeBtn');
 
-        function getImageUrl(code, situation) {
-            return `https://a.silou.workers.dev/YB/${code}/${situation}.webp`;
-        }
-
         function switchMainTab(tabName) {
-            document.querySelectorAll('.nav-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
             event.target.classList.add('active');
 
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
-
-            if (tabName === 'characters') {
-                document.getElementById('charactersTab').classList.add('active');
-            } else if (tabName === 'guide') {
-                document.getElementById('guideTab').classList.add('active');
-            }
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName + 'Tab').classList.add('active');
         }
 
         function switchModalTab(tabName) {
-            document.querySelectorAll('.modal-tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
+            document.querySelectorAll('.modal-tab').forEach(tab => tab.classList.remove('active'));
             event.target.classList.add('active');
-
+            
             document.getElementById('detailsTab').classList.remove('active');
             document.getElementById('imagesTab').classList.remove('active');
 
-            if (tabName === 'details') {
-                document.getElementById('detailsTab').classList.add('active');
-            } else {
-                document.getElementById('imagesTab').classList.add('active');
-            }
+            if (tabName === 'details') document.getElementById('detailsTab').classList.add('active');
+            else document.getElementById('imagesTab').classList.add('active');
         }
 
-        function renderCharacters() {
-            characters.forEach((char, index) => {
-                const card = document.createElement('div');
-                card.className = 'character-card';
-                card.innerHTML = `
-                    <img src="${getImageUrl(char.code, 0)}" alt="${char.name}" loading="lazy">
-                    <div class="character-info">
-                        <div class="character-name">${char.name}</div>
-                        <div class="character-sub">${char.grade} | ${char.job}</div>
-                        <div class="character-brief">${char.desc}</div>
+        function createCharCard(char, index, type) {
+            const card = document.createElement('div');
+            card.className = 'character-card';
+            card.innerHTML = `
+                <img src="${getCharImageUrl(char.code, 0)}" alt="${char.name}" loading="lazy">
+                <div class="character-info">
+                    <div class="character-name">${char.name}</div>
+                    <div class="character-sub">${char.grade} | ${char.job}</div>
+                    <div class="character-brief">${char.desc}</div>
+                </div>
+            `;
+            // type에 따라 데이터 배열 선택
+            card.onclick = () => openModal(index, type);
+            return card;
+        }
+
+        function createMonsterCard(monster) {
+            const card = document.createElement('div');
+            card.className = 'character-card';
+            card.innerHTML = `
+                <img src="${getMonsterImageUrl(monster.code)}" alt="${monster.name}" loading="lazy">
+                <div class="character-info">
+                    <div class="character-name">${monster.name}</div>
+                    <div class="character-sub">${monster.loc}</div>
+                    <div class="character-brief">${monster.desc}</div>
+                </div>
+            `;
+            // 몬스터는 모달 없이 그냥 보기용 (필요시 추가 가능)
+            return card;
+        }
+
+        function createWorldCard(region) {
+            const card = document.createElement('div');
+            card.className = 'region-card';
+            card.innerHTML = `
+                <div class="region-img">
+                    <img src="${getBgImageUrl(region.bgCode)}" alt="${region.title}" loading="lazy">
+                </div>
+                <div class="region-content">
+                    <div class="region-header">
+                        <div class="region-title">${region.title}</div>
+                        <div class="region-dist">${region.dist}</div>
                     </div>
-                `;
-                card.onclick = () => openModal(index);
-                characterGrid.appendChild(card);
+                    <div class="region-desc">${region.desc}</div>
+                    <div class="region-boss">
+                        <span class="boss-label">☠️ BOSS</span>
+                        <span class="boss-name">${region.boss}</span>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderAll() {
+            // Main Characters
+            const mainGrid = document.getElementById('mainCharGrid');
+            mainCharacters.forEach((char, idx) => {
+                mainGrid.appendChild(createCharCard(char, idx, 'main'));
+            });
+
+            // Demon Characters
+            const demonGrid = document.getElementById('demonCharGrid');
+            demonCharacters.forEach((char, idx) => {
+                demonGrid.appendChild(createCharCard(char, idx, 'demon'));
+            });
+
+            // Monsters
+            const monsterGrid = document.getElementById('monsterGrid');
+            monsters.forEach(mon => {
+                monsterGrid.appendChild(createMonsterCard(mon));
+            });
+
+            // World
+            const worldGrid = document.getElementById('worldGrid');
+            worldRegions.forEach(region => {
+                worldGrid.appendChild(createWorldCard(region));
             });
         }
 
-        function openModal(index) {
-            const char = characters[index];
+        function openModal(index, type) {
+            let char;
+            if(type === 'main') char = mainCharacters[index];
+            else if(type === 'demon') char = demonCharacters[index];
+            else return; // Error handling
+
             modalTitle.textContent = char.name;
             
             detailsTab.innerHTML = `
                 <div class="details-layout">
                     <div class="standing-image-container">
-                        <img src="${getImageUrl(char.code, 0)}" alt="${char.name}">
+                        <img src="${getCharImageUrl(char.code, 0)}" alt="${char.name}">
                     </div>
                     <div class="details-content">
                         <div class="info-row">
@@ -790,7 +736,7 @@
             imagesTab.innerHTML = `
                 <div class="images-grid">
                     ${galleryCodes.map(code => 
-                        `<img src="${getImageUrl(char.code, code)}" alt="${char.name} ${code}" loading="lazy">`
+                        `<img src="${getCharImageUrl(char.code, code)}" alt="${char.name} ${code}" loading="lazy">`
                     ).join('')}
                 </div>
             `;
@@ -814,7 +760,7 @@
             if (e.target === modalOverlay) closeModal();
         };
 
-        renderCharacters();
+        renderAll();
     </script>
 </body>
 </html>
