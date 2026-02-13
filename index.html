@@ -5,292 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>이세계 밀리터리아 - 아카이브</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Pretendard', 'Helvetica Neue', Arial, sans-serif;
-            background: #0a0a0a;
-            color: #e0e0e0;
-            min-height: 100vh;
-            padding: 0;
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        .main-nav {
-            background: #000;
-            border-bottom: 1px solid #333;
-            padding: 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 40px;
-        }
-
-        .nav-logo {
-            font-size: 1.5em;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #fff;
-            text-transform: uppercase;
-        }
-
-        .nav-tabs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .nav-tab {
-            padding: 10px 15px;
-            cursor: pointer;
-            border: none;
-            background: none;
-            color: #666;
-            font-size: 13px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-
-        .nav-tab:hover {
-            color: #fff;
-            background: #111;
-        }
-
-        .nav-tab.active {
-            color: #fff;
-            background: #222;
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #fff;
-            margin-bottom: 60px;
-            font-size: 3em;
-            font-weight: 300;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        h2.section-title {
-            color: #d4a373;
-            border-bottom: 1px solid #333;
-            padding-bottom: 15px;
-            margin: 60px 0 30px 0;
-            font-weight: 300;
-            letter-spacing: 2px;
-        }
-
-        /* --- Character Grid Styles --- */
-        .character-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-
-        .character-card {
-            background: #111;
-            border: 1px solid #222;
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .character-card:hover {
-            transform: translateY(-8px);
-            border-color: #444;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-        }
-
-        .character-card img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            filter: grayscale(80%);
-            transition: filter 0.4s ease;
-        }
-
-        .character-card:hover img {
-            filter: grayscale(0%);
-        }
-
-        .character-info {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .character-name {
-            font-size: 1.2em;
-            font-weight: 700;
-            margin-bottom: 5px;
-            color: #fff;
-            letter-spacing: 1px;
-        }
-        
-        .character-sub {
-            font-size: 0.8em;
-            color: #666;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .character-brief {
-            color: #888;
-            line-height: 1.5;
-            font-size: 0.85em;
-        }
-
-        /* --- World Map Styles --- */
-        .map-container {
-            width: 100%;
-            margin-bottom: 50px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #333;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
-        }
-
-        .map-container img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .guide-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-        }
-
-        .region-card {
-            background: #111;
-            border: 1px solid #222;
-            border-radius: 12px;
-            overflow: hidden; /* 이미지가 둥근 모서리 넘지 않게 */
-            transition: all 0.3s ease;
-        }
-
-        .region-card:hover {
-            border-color: #555;
-            transform: translateY(-5px);
-        }
-
-        .region-img {
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-            border-bottom: 1px solid #222;
-        }
-
-        .region-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .region-card:hover .region-img img {
-            transform: scale(1.05);
-        }
-
-        .region-content {
-            padding: 25px;
-        }
-
-        .region-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #333;
-            padding-bottom: 10px;
-        }
-
-        .region-title {
-            color: #d4a373;
-            font-size: 1.4em;
-            font-weight: bold;
-        }
-
-        .region-dist {
-            font-size: 0.85em;
-            color: #888;
-            background: #222;
-            padding: 4px 8px;
-            border-radius: 4px;
-        }
-
-        .region-desc {
-            color: #ccc;
-            font-size: 0.95em;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .region-boss {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: #1a0a0a;
-            padding: 10px;
-            border-radius: 6px;
-            border-left: 3px solid #ff4444;
-        }
-
-        .boss-label {
-            color: #ff4444;
-            font-weight: bold;
-            font-size: 0.85em;
-            text-transform: uppercase;
-        }
-
-        .boss-name {
-            color: #fff;
-            font-weight: 500;
-        }
-
-        /* --- Play Guide Styles --- */
+        /* (기존 CSS 스타일 유지 - 생략 없이 그대로 사용하시면 됩니다) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Pretendard', 'Helvetica Neue', Arial, sans-serif; background: #0a0a0a; color: #e0e0e0; min-height: 100vh; padding: 0; line-height: 1.6; }
+        .main-nav { background: #000; border-bottom: 1px solid #333; padding: 0; position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; }
+        .nav-logo { font-size: 1.5em; font-weight: 700; letter-spacing: 2px; color: #fff; text-transform: uppercase; }
+        .nav-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+        .nav-tab { padding: 10px 15px; cursor: pointer; border: none; background: none; color: #666; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s ease; border-radius: 20px; font-weight: 600; }
+        .nav-tab:hover { color: #fff; background: #111; }
+        .nav-tab.active { color: #fff; background: #222; }
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        h1 { text-align: center; color: #fff; margin-bottom: 60px; font-size: 3em; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; }
+        h2.section-title { color: #d4a373; border-bottom: 1px solid #333; padding-bottom: 15px; margin: 60px 0 30px 0; font-weight: 300; letter-spacing: 2px; }
+        .character-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .character-card { background: #111; border: 1px solid #222; border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.4s ease; display: flex; flex-direction: column; }
+        .character-card:hover { transform: translateY(-8px); border-color: #444; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .character-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; filter: grayscale(80%); transition: filter 0.4s ease; }
+        .character-card:hover img { filter: grayscale(0%); }
+        .character-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .character-name { font-size: 1.2em; font-weight: 700; margin-bottom: 5px; color: #fff; letter-spacing: 1px; }
+        .character-sub { font-size: 0.8em; color: #666; margin-bottom: 10px; text-transform: uppercase; }
+        .character-brief { color: #888; line-height: 1.5; font-size: 0.85em; }
+        .map-container { width: 100%; margin-bottom: 50px; border-radius: 12px; overflow: hidden; border: 1px solid #333; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        .map-container img { width: 100%; height: auto; display: block; }
+        .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .region-card { background: #111; border: 1px solid #222; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; }
+        .region-card:hover { border-color: #555; transform: translateY(-5px); }
+        .region-img { width: 100%; height: 200px; overflow: hidden; border-bottom: 1px solid #222; }
+        .region-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .region-card:hover .region-img img { transform: scale(1.05); }
+        .region-content { padding: 25px; }
+        .region-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .region-title { color: #d4a373; font-size: 1.4em; font-weight: bold; }
+        .region-dist { font-size: 0.85em; color: #888; background: #222; padding: 4px 8px; border-radius: 4px; }
+        .region-desc { color: #ccc; font-size: 0.95em; line-height: 1.6; margin-bottom: 20px; }
+        .region-boss { display: flex; align-items: center; gap: 10px; background: #1a0a0a; padding: 10px; border-radius: 6px; border-left: 3px solid #ff4444; }
+        .boss-label { color: #ff4444; font-weight: bold; font-size: 0.85em; text-transform: uppercase; }
+        .boss-name { color: #fff; font-weight: 500; }
         .guide-section { margin-bottom: 80px; }
         .guide-title { font-size: 1.8em; color: #fff; margin-bottom: 30px; border-left: 4px solid #fff; padding-left: 20px; letter-spacing: 1px; }
         .guide-card { background: #111; padding: 30px; border-radius: 12px; border: 1px solid #222; }
@@ -302,8 +57,6 @@
         .status-preview { font-family: 'Consolas', monospace; background: #050505; padding: 20px; border: 1px solid #333; border-radius: 8px; color: #a8a8a8; white-space: pre-wrap; font-size: 0.9em; }
         .dice-rule li { margin-bottom: 10px; list-style: none; }
         .dice-rule strong { color: #fff; display: inline-block; width: 80px; }
-
-        /* --- Modal Styles (Same as before) --- */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; padding: 20px; }
         .modal-overlay.active { display: flex; opacity: 1; }
         .modal-content { background: #0a0a0a; border: 1px solid #333; border-radius: 16px; max-width: 1100px; width: 100%; max-height: 90vh; overflow: hidden; position: relative; transform: scale(0.95); transition: transform 0.3s ease; display: flex; flex-direction: column; }
@@ -407,7 +160,6 @@
     <div id="guideTab" class="tab-content">
         <div class="container">
             <h1>Play Guide</h1>
-            <!-- (기존 가이드 내용 유지) -->
             <div class="guide-section">
                 <h2 class="guide-title">WORLD VIEW</h2>
                 <div class="guide-card">
@@ -446,10 +198,10 @@
                 <div class="guide-card">
                     <h3>⚔️ 전투 시스템</h3>
                     <ul class="dice-rule">
-                        <li><strong>250↓</strong> <span style="color:#ff4444">[대실패]</span> 역효과, 아군 피해</li>
-                        <li><strong>251~500</strong> <span style="color:#888">[실패]</span> 빗나감, 효과 없음</li>
-                        <li><strong>501~750</strong> <span style="color:#4facfe">[성공]</span> 일반 데미지, 효과 적용</li>
-                        <li><strong>750↑</strong> <span style="color:#ffd700">[대성공]</span> 치명타, 부위 파괴</li>
+                        <li><strong>1↓</strong> <span style="color:#ff4444">[대실패]</span> 역효과, 아군 피해</li>
+                        <li><strong>2~9</strong> <span style="color:#888">[실패]</span> 빗나감, 효과 없음</li>
+                        <li><strong>10~19</strong> <span style="color:#4facfe">[성공]</span> 일반 데미지, 효과 적용</li>
+                        <li><strong>20↑</strong> <span style="color:#ffd700">[대성공]</span> 치명타, 부위 파괴</li>
                     </ul>
                 </div>
             </div>
@@ -496,10 +248,11 @@
     <script>
         // --- DATA ---
         
-        // 메인 캐릭터 (로카 왕국 ~ 용족)
+        // 메인 캐릭터 (로카 왕국 ~ 용족) + 케플러(TS) 추가
         const mainCharacters = [
             { code: 'a', name: "반디아", age: "20세", gender: "여성", grade: "F급", race: "인간", job: "클레릭", element: "빛", personality: "상냥함, 울보, 독실함", desc: "은발과 녹안을 가진 로카 왕국의 클레릭. 눈물이 많고 마음이 여리지만 신앙심이 깊다.", quote: "부디 빛의 가호가 함께하기를... 흑...", skill: "순교자의 기도" },
             { code: 'b', name: "케플러", age: "23세", gender: "남성", grade: "D급", race: "인간", job: "파이터", element: "불", personality: "다혈질, 강압적, 전우애, 뜨개질", desc: "회색 머리에 적안, 근육질의 파이터. 입은 거칠지만 의외로 뜨개질이 취미다.", quote: "정신 안 차려?! 구멍 난 군장도 꿰매줄까?", skill: "워크라이" },
+            { code: 'bts', name: "케플러(TS)", age: "23세", gender: "여성", grade: "D급", race: "인간", job: "파이터", element: "불", personality: "다혈질, 누님, 뜨개질", desc: "케플러의 성전환 버전. 회색 장발에 적안, 압도적인 피지컬을 가진 누님. 거친 입담과 폭력성은 여전하지만 묘한 모성애(?)가 느껴진다.", quote: "아앙? 쳐다보면 구멍 낸다? ...농담이야, 이리 와서 밥이나 먹어.", skill: "워크라이" },
             { code: 'c', name: "그레네", age: "20세", gender: "여성", grade: "F급", race: "인간", job: "연금술사", element: "땅", personality: "독설, 느긋함, 식탐, 간헐적 천재", desc: "분홍 머리의 연금술사. 게으르고 먹을 것을 밝히지만 가끔 천재성을 발휘한다.", quote: "아... 배고파. 폭탄 만드는 건 밥 먹고 하면 안 될까?", skill: "스페셜 메뉴" },
             { code: 'd', name: "아리아", age: "22세", gender: "여성", grade: "F급", race: "인간", job: "바드", element: "바람", personality: "관종, 깐족거림, 소심함", desc: "갈색 머리의 바드. 주목받기를 좋아하고 입을 쉬지 않지만 사실 겁이 많다.", quote: "자! 모두 나를 보라고! 이 위대한 아리아 님의 연주를!", skill: "전투의 함성" },
             { code: 'e', name: "이그니스", age: "21세", gender: "여성", grade: "D급", race: "인간", job: "위저드", element: "불", personality: "츤데레, 오만함, 지식욕", desc: "적발 벽안의 위저드. 프라이드가 높고 지식을 갈구하며 솔직하지 못하다.", quote: "흥, 딱히 널 위해서 불꽃을 피운 건 아니야. 실험이었을 뿐이지.", skill: "지식의 불꽃" },
@@ -516,7 +269,7 @@
             { code: 'p', name: "루미나", age: "100세", gender: "여성", grade: "A급", race: "용족", job: "팔라딘", element: "빛", personality: "선민사상, 탐미주의, 엄살", desc: "핑크 머리의 용족. 고귀한 척하며 남들을 하대하지만 조금만 다쳐도 엄살이 심하다.", quote: "감히 고귀한 나에게 흠집을?! 아야! 호해줘, 빨리!", skill: "용의 포효" }
         ];
 
-        // 마왕군 캐릭터
+        // 마왕군 캐릭터 + 인페르노(TS) 추가
         const demonCharacters = [
             { code: 'q', name: "마왕", age: "불명", gender: "여성", grade: "SS급", race: "악마", job: "워락", element: "어둠", personality: "독선, 현실도피, 의존성, 게임폐인", desc: "녹발 역안의 마왕. 세계 정복보다 방구석에서 게임하는 것을 더 좋아한다.", quote: "아, 귀찮아. 용사? 그냥 걔네한테 다 주면 안 돼?", skill: "강제모집" },
             { code: 'r', name: "릴리스", age: "불명", gender: "여성", grade: "S급", race: "서큐버스", job: "바드", element: "어둠", personality: "요염, 가학적, 순정파, 요리치", desc: "보라 장발의 서큐버스. 치명적인 매력을 가졌으나 요리 실력은 치명적으로 나쁘다.", quote: "당신의 그 표정... 좀 더 망가뜨리고 싶어지네요♡", skill: "매료(정신지배)" },
@@ -524,7 +277,8 @@
             { code: 't', name: "글레시아", age: "불명", gender: "여성", grade: "S급", race: "정령", job: "소서러", element: "물", personality: "냉혹, 무감정, 따뜻한 거 좋아함", desc: "은발 청안의 얼음 정령. 차가워 보이지만 따뜻한 온기를 남몰래 동경한다.", quote: "얼어붙으세요. ...하지만 난로 옆은 양보 못 합니다.", skill: "절대영도" },
             { code: 'u', name: "우르사", age: "25세", gender: "여성", grade: "S급", race: "수인(웅)", job: "바바리안", element: "땅", personality: "단순, 무식, 순정, 수집광", desc: "청발 회색 눈의 곰 수인. 힘이 장사고 단순하지만 귀여운 것을 수집한다.", quote: "내 인형 건들지 마! 다 부숴버릴 거야!!", skill: "내 인형 건들지 마" },
             { code: 'v', name: "술리엔", age: "120세", gender: "여성", grade: "S급", race: "다크엘프", job: "파이터", element: "바람", personality: "냉혈, 잔혹, 결벽증", desc: "은발 금안의 다크엘프. 피가 튀는 것을 싫어해 단숨에 적을 베어버린다.", quote: "더러운 피가 묻는 건 사양입니다. 단격에 끝내죠.", skill: "참수(일격필살)" },
-            { code: 'w', name: "인페르노", age: "25세", gender: "남성", grade: "B급", race: "인간", job: "소서러", element: "불", personality: "분노조절장애, 파괴충동, 피해망상", desc: "적발 적안의 소서러. 열등감과 피해망상에 사로잡혀 모든 것을 태우려 한다.", quote: "다 날 무시하는 거지?! 싹 다 태워버리겠어!!", skill: "분노의 역화" }
+            { code: 'w', name: "인페르노", age: "25세", gender: "남성", grade: "B급", race: "인간", job: "소서러", element: "불", personality: "분노조절장애, 파괴충동, 피해망상", desc: "적발 적안의 소서러. 열등감과 피해망상에 사로잡혀 모든 것을 태우려 한다.", quote: "다 날 무시하는 거지?! 싹 다 태워버리겠어!!", skill: "분노의 역화" },
+            { code: 'wts', name: "인페르노(TS)", age: "25세", gender: "여성", grade: "B급", race: "인간", job: "소서러", element: "불", personality: "분노조절장애, 히스테릭, 파괴충동", desc: "인페르노의 성전환 버전. 적발 적안의 미녀지만 눈에 광기가 서려있다. 열등감이 히스테리와 집착으로 변질되어 더욱 위험해졌다.", quote: "내 몸에 손대지 마! 다 태워버릴 거야! 꺄아악!", skill: "분노의 역화" }
         ];
 
         // 몬스터/NPC 데이터
@@ -626,7 +380,6 @@
                     <div class="character-brief">${monster.desc}</div>
                 </div>
             `;
-            // 몬스터는 모달 없이 그냥 보기용 (필요시 추가 가능)
             return card;
         }
 
